@@ -69,7 +69,9 @@
   .card:hover{border-color:#3a413c;transform:translateY(-3px)}
   .thumb{aspect-ratio:4/3;display:grid;place-items:center;position:relative;background:
      linear-gradient(135deg,#1b1f1c,#101311);border-bottom:1px solid var(--line)}
-  .thumb .model{font-family:Oswald;font-weight:700;font-size:44px;color:#2c332e;letter-spacing:.04em}
+  .thumb .art{width:84%;height:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .thumb .art{transform:translateX(6px) scale(1.03)}
+  .thumb .model{position:absolute;bottom:12px;left:14px;font-family:Oswald;font-weight:700;font-size:15px;color:#59625b;letter-spacing:.08em}
   .thumb .tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px;background:rgba(31,107,58,.25);color:#7fd19c;border:1px solid rgba(127,209,156,.25)}
   .thumb .play{position:absolute;bottom:14px;right:14px;font-size:12px;color:var(--muted)}
   .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -130,6 +132,7 @@
 </style>
 </head>
 <body>
+<script src="assets/abs.js"></script>
 
 <div id="gate">
   <div class="box">
@@ -288,22 +291,22 @@
 <script>
   const IG = "https://www.instagram.com/arsenalbysaad/reel/";
   const products = [
-    {name:"ABS G19 Gen 5", short:"G19", type:"pistol", specs:["9×19","Compact","Optic-ready"], reel:"DgFiVchhwRx"},
-    {name:"ABS G19X Coyote", short:"G19X", type:"pistol", specs:["9×19","Crossover","Coyote finish"], reel:"DhD05ywhoal"},
-    {name:"ABS Beretta M9A3", short:"M9A3", type:"pistol", specs:["9×19","Full size","Rail"], reel:"DgAZThcBypB"},
-    {name:"ABS Beretta 92FS", short:"92FS", type:"pistol", specs:["9×19","Full size","Classic"], reel:"DhGaOwtBPq9"},
-    {name:"ABS Colt 1911 Government", short:"1911", type:"pistol", specs:["9×19","Single action","Steel"], reel:"DgIOYKgtPoO"},
-    {name:"ABS CZ P07 Duty", short:"P07", type:"pistol", specs:["9×19","Compact","Duty"], reel:null},
-    {name:"ABS AR-15", short:"AR-15", type:"rifle", specs:["Rifle","Modular","Rail system"], reel:null},
-    {name:"ABS AR-10", short:"AR-10", type:"rifle", specs:["Rifle","Full power","Modular"], reel:null},
-    {name:"ABS AR-9", short:"AR-9", type:"rifle", specs:["9×19","Carbine","Modular"], reel:null}
+    {name:"ABS G19 Gen 5", short:"G19", type:"pistol", specs:["9×19","Compact","Optic-ready"], reel:"DgFiVchhwRx", art:{}},
+    {name:"ABS G19X Coyote", short:"G19X", type:"pistol", specs:["9×19","Crossover","Coyote finish"], reel:"DhD05ywhoal", art:{fill:"#5e4f37",inner:"#3d3324",stroke:"#e0c58a"}},
+    {name:"ABS Beretta M9A3", short:"M9A3", type:"pistol", specs:["9×19","Full size","Rail"], reel:"DgAZThcBypB", art:{openTop:true,hammer:true}},
+    {name:"ABS Beretta 92FS", short:"92FS", type:"pistol", specs:["9×19","Full size","Classic"], reel:"DhGaOwtBPq9", art:{openTop:true,hammer:true,noRail:true}},
+    {name:"ABS Colt 1911 Government", short:"1911", type:"pistol", specs:["9×19","Single action","Steel"], reel:"DgIOYKgtPoO", art:{slim:true,hammer:true,noRail:true}},
+    {name:"ABS CZ P07 Duty", short:"P07", type:"pistol", specs:["9×19","Compact","Duty"], reel:null, art:{hammer:true}},
+    {name:"ABS AR-15", short:"AR-15", type:"rifle", specs:["Rifle","Modular","Rail system"], reel:null, art:{}},
+    {name:"ABS AR-10", short:"AR-10", type:"rifle", specs:["Rifle","Full power","Modular"], reel:null, art:{long:true}},
+    {name:"ABS AR-9", short:"AR-9", type:"rifle", specs:["9×19","Carbine","Modular"], reel:null, art:{short:true,pistolMag:true}}
   ];
   const grid = document.getElementById("products");
   const sel = document.getElementById("modelSelect");
   function render(f){
     grid.innerHTML = products.filter(p => f==="all" || p.type===f).map(p => `
       <article class="card">
-        <div class="thumb"><span class="tag">Pak Made</span><span class="model">${p.short}</span><span class="play">${p.reel ? "▶ Video available" : "Photos coming soon"}</span></div>
+        <div class="thumb"><span class="tag">Pak Made</span><svg class="art" viewBox="${p.type==="rifle" ? "10 50 390 170" : "0 0 400 240"}" role="img" aria-label="Illustration of the ${p.name}">${p.type==="rifle" ? ABSArt.rifle(p.art) : ABSArt.pistol(p.art)}</svg><span class="model">${p.short}</span><span class="play">${p.reel ? "▶ Video available" : "Illustration · photos soon"}</span></div>
         <div class="body">
           <h3>${p.name}</h3>
           <div class="specs">${p.specs.map(s=>`<span>${s}</span>`).join("")}</div>
